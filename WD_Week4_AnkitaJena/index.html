@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Week 4 JavaScript Fundamentals | Student Record Manager</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="script.js" defer></script>
+</head>
+<body>
+  <header class="hero">
+    <div class="container">
+      <p class="eyebrow">WEB DEVELOPMENT · WEEK 4 ASSIGNMENT</p>
+      <h1>JavaScript Fundamentals – Part 2</h1>
+      <p>Learn by doing: functions, arrays, objects, DOM manipulation and events.</p>
+      <div class="profile-strip"><span><b>Name:</b> Ankita Jena</span><span><b>Internship:</b> Web Development</span><span><b>Batch:</b> 9</span></div>
+      <a class="button light" href="#student-manager">Explore Mini Project</a>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="intro-grid">
+      <article class="panel">
+        <span class="tag">TASK 1 · 20 MARKS</span>
+        <h2>JavaScript Functions</h2>
+        <p>Function declaration, parameters, arguments, return values, multiple functions and arrow functions.</p>
+        <button id="runFunctionDemo" class="button">Run Function Demo</button>
+        <div id="functionOutput" class="output" aria-live="polite">Click the button to calculate a sample student's result.</div>
+      </article>
+
+      <article class="panel">
+        <span class="tag">TASK 2 · 20 MARKS</span>
+        <h2>Arrays</h2>
+        <p>Creating, accessing, adding, removing, updating and iterating through an array using array methods.</p>
+        <div class="inline-form">
+          <input id="courseInput" type="text" placeholder="Enter a course name" aria-label="Course name">
+          <button id="addCourse" class="button">Add</button>
+        </div>
+        <ul id="courseList" class="simple-list"></ul>
+        <div class="button-row">
+          <button id="removeCourse" class="button secondary">Remove Last</button>
+          <button id="updateCourse" class="button secondary">Update First</button>
+        </div>
+        <p id="arrayOutput" class="muted" aria-live="polite"></p>
+      </article>
+
+      <article class="panel">
+        <span class="tag">TASK 3 · 15 MARKS</span>
+        <h2>JavaScript Objects</h2>
+        <p>Three student objects with properties, values, property access, update, addition and deletion.</p>
+        <div id="objectOutput" class="object-list"></div>
+        <button id="updateObject" class="button">Update First Student</button>
+        <p id="objectMessage" class="muted" aria-live="polite"></p>
+      </article>
+
+      <article class="panel">
+        <span class="tag">TASK 4 · 20 MARKS</span>
+        <h2>DOM Manipulation</h2>
+        <p>Change text and HTML, update styles, create elements and remove elements dynamically.</p>
+        <div id="domDemoBox" class="demo-box">
+          <strong id="domHeading">Welcome to the DOM demo!</strong>
+          <p id="domText">This content can be changed with JavaScript.</p>
+        </div>
+        <div class="button-row wrap">
+          <button id="changeText" class="button">Change Text</button>
+          <button id="changeHTML" class="button secondary">Change HTML</button>
+          <button id="changeStyle" class="button secondary">Change Style</button>
+          <button id="addElement" class="button secondary">Add Element</button>
+          <button id="removeElement" class="button danger">Remove Added</button>
+        </div>
+        <div id="addedElements"></div>
+      </article>
+    </section>
+
+    <section class="panel event-panel">
+      <span class="tag">TASK 5 · 15 MARKS</span>
+      <h2>Events Playground</h2>
+      <p>Try click, input, change, submit, mouse and keyboard events.</p>
+      <div class="event-grid">
+        <div>
+          <label for="liveInput">Input event – type something</label>
+          <input id="liveInput" type="text" placeholder="Type your name">
+          <p id="livePreview" class="output">Your text will appear here.</p>
+        </div>
+        <div>
+          <label for="colorSelect">Change event – choose a theme</label>
+          <select id="colorSelect">
+            <option value="blue">Blue</option>
+            <option value="green">Green</option>
+            <option value="purple">Purple</option>
+          </select>
+          <p id="changeMessage" class="output">Selected theme: Blue</p>
+        </div>
+        <div>
+          <label>Mouse event – move over the box</label>
+          <div id="mouseBox" class="mouse-box">Move your mouse here</div>
+        </div>
+        <div>
+          <label for="keyboardInput">Keyboard event – press a key</label>
+          <input id="keyboardInput" type="text" placeholder="Press any key">
+          <p id="keyMessage" class="output">Last key: none</p>
+        </div>
+      </div>
+      <form id="eventForm" class="event-form">
+        <label for="eventName">Submit event – enter your name</label>
+        <div class="inline-form">
+          <input id="eventName" type="text" placeholder="Your name" required>
+          <button class="button" type="submit">Submit</button>
+        </div>
+        <p id="formMessage" class="muted" aria-live="polite"></p>
+      </form>
+    </section>
+
+    <section id="student-manager" class="panel manager">
+      <div class="manager-heading">
+        <div>
+          <span class="tag">TASK 6 · 10 MARKS</span>
+          <h2>Mini Project: Student Record Manager</h2>
+          <p>Add, search, edit and delete student records. The app calculates total marks, percentage and grade.</p>
+        </div>
+        <div class="total-badge"><strong id="studentCount">0</strong><span>Students</span></div>
+      </div>
+
+      <form id="studentForm" class="student-form">
+        <input type="hidden" id="editId">
+        <div class="field">
+          <label for="studentName">Student Name *</label>
+          <input id="studentName" type="text" placeholder="e.g. Ankita Jena" required maxlength="50">
+        </div>
+        <div class="field">
+          <label for="studentRoll">Roll Number *</label>
+          <input id="studentRoll" type="text" placeholder="e.g. 101" required maxlength="15">
+        </div>
+        <div class="field">
+          <label for="mark1">Subject 1 (out of 100) *</label>
+          <input id="mark1" type="number" min="0" max="100" placeholder="0–100" required>
+        </div>
+        <div class="field">
+          <label for="mark2">Subject 2 (out of 100) *</label>
+          <input id="mark2" type="number" min="0" max="100" placeholder="0–100" required>
+        </div>
+        <div class="field">
+          <label for="mark3">Subject 3 (out of 100) *</label>
+          <input id="mark3" type="number" min="0" max="100" placeholder="0–100" required>
+        </div>
+        <div class="form-actions">
+          <button id="saveStudent" class="button" type="submit">Add Student</button>
+          <button id="cancelEdit" class="button secondary hidden" type="button">Cancel Edit</button>
+        </div>
+      </form>
+
+      <div class="records-toolbar">
+        <h3>Student Records</h3>
+        <input id="searchStudent" type="search" placeholder="Search by name or roll number" aria-label="Search students">
+      </div>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Name</th><th>Roll No.</th><th>Total / 300</th><th>Percentage</th><th>Grade</th><th>Actions</th>
+            </tr>
+          </thead>
+          <tbody id="studentTable">
+            <tr class="empty-row"><td colspan="6">No student records yet. Add a student using the form above.</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p id="managerMessage" class="muted" aria-live="polite"></p>
+    </section>
+
+    <section class="submission-note">
+      <h2>Assignment Checklist</h2>
+      <p>All six tasks are included in this project. Test the buttons and form before submitting your ZIP folder.</p>
+      <ul>
+        <li>External JavaScript file: <code>script.js</code></li>
+        <li>External CSS file: <code>style.css</code></li>
+        <li>Mini project uses functions, arrays, objects, DOM and events.</li>
+        <li>Student data stays in the current browser session and resets when the page is refreshed.</li>
+      </ul>
+    </section>
+  </main>
+
+  <footer>
+    <p>WD_Week4_AnkitaJena · JavaScript Fundamentals – Part 2</p>
+  </footer>
+</body>
+</html>
